@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 interface CTASectionProps {
   cta: {
     title: string;
@@ -10,6 +12,7 @@ interface CTASectionProps {
 }
 
 export function CTASection({ cta }: CTASectionProps) {
+  const router = useRouter();
   return (
     <section className="container mx-auto px-6 py-20">
       <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl p-12 md:p-16 text-center relative overflow-hidden">
@@ -22,10 +25,20 @@ export function CTASection({ cta }: CTASectionProps) {
             {cta.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="font-kanit px-8 py-4 bg-white text-purple-600 rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200">
+            <button
+              onClick={() => {
+                router.push("/main");
+              }}
+              className="font-kanit px-8 py-4 bg-white text-purple-600 rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200"
+            >
               {cta.primaryCTA}
             </button>
-            <button className="font-kanit px-8 py-4 bg-transparent text-white rounded-full text-lg font-semibold border-2 border-white hover:bg-white hover:text-purple-600 hover:scale-105 transition-all duration-200">
+            <button
+              onClick={() => {
+                router.push("/main");
+              }}
+              className="font-kanit px-8 py-4 bg-transparent text-white rounded-full text-lg font-semibold border-2 border-white hover:bg-white hover:text-purple-600 hover:scale-105 transition-all duration-200"
+            >
               {cta.secondaryCTA}
             </button>
           </div>

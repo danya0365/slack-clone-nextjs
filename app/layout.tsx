@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th">
-      <body className={`${kanit.variable} antialiased`}>{children}</body>
+      <body className={`${kanit.variable} font-kanit antialiased`}>{children}</body>
     </html>
   );
 }

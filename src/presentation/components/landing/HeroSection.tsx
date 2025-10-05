@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 interface HeroSectionProps {
   hero: {
     badge: string;
@@ -13,6 +15,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ hero }: HeroSectionProps) {
+  const router = useRouter();
   return (
     <section className="container mx-auto px-6 py-20 md:py-32">
       <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -32,10 +35,20 @@ export function HeroSection({ hero }: HeroSectionProps) {
             {hero.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="font-kanit px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200">
+            <button
+              onClick={() => {
+                router.push("/main");
+              }}
+              className="font-kanit px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200"
+            >
               {hero.primaryCTA}
             </button>
-            <button className="font-kanit px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-lg font-semibold border-2 border-gray-200 dark:border-gray-700 hover:border-purple-600 dark:hover:border-purple-400 hover:scale-105 transition-all duration-200">
+            <button
+              onClick={() => {
+                router.push("/main");
+              }}
+              className="font-kanit px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-lg font-semibold border-2 border-gray-200 dark:border-gray-700 hover:border-purple-600 dark:hover:border-purple-400 hover:scale-105 transition-all duration-200"
+            >
               {hero.secondaryCTA}
             </button>
           </div>

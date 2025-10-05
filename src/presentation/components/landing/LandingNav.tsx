@@ -1,10 +1,13 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 interface LandingNavProps {
   onNavigate: (sectionId: string) => void;
 }
 
 export function LandingNav({ onNavigate }: LandingNavProps) {
+  const router = useRouter();
   return (
     <nav className="container mx-auto px-6 py-6">
       <div className="flex items-center justify-between">
@@ -47,7 +50,10 @@ export function LandingNav({ onNavigate }: LandingNavProps) {
           >
             เกี่ยวกับเรา
           </button>
-          <button className="font-kanit px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full hover:shadow-lg hover:scale-105 transition-all duration-200">
+          <button
+            onClick={() => router.push("/main")}
+            className="font-kanit px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full hover:shadow-lg hover:scale-105 transition-all duration-200"
+          >
             เริ่มใช้งาน
           </button>
         </div>

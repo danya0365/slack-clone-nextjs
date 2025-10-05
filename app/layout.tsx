@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Kanit } from "next/font/google";
+import { ThemeProvider } from "@/src/presentation/contexts/ThemeContext";
 import "../public/styles/index.css";
 
 const kanit = Kanit({
@@ -19,8 +20,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
-      <body className={`${kanit.variable} antialiased`}>{children}</body>
+    <html lang="th" suppressHydrationWarning>
+      <body className={`${kanit.variable} antialiased`}>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

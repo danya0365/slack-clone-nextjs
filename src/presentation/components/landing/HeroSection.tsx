@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 interface HeroSectionProps {
   hero: {
     badge: string;
@@ -32,12 +34,18 @@ export function HeroSection({ hero }: HeroSectionProps) {
             {hero.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="font-kanit px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200">
+            <Link
+              href="/signup"
+              className="font-kanit px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full text-lg font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-200 text-center"
+            >
               {hero.primaryCTA}
-            </button>
-            <button className="font-kanit px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-lg font-semibold border-2 border-gray-200 dark:border-gray-700 hover:border-purple-600 dark:hover:border-purple-400 hover:scale-105 transition-all duration-200">
+            </Link>
+            <Link
+              href="/login"
+              className="font-kanit px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-lg font-semibold border-2 border-gray-200 dark:border-gray-700 hover:border-purple-600 dark:hover:border-purple-400 hover:scale-105 transition-all duration-200 text-center"
+            >
               {hero.secondaryCTA}
-            </button>
+            </Link>
           </div>
           <div className="flex items-center space-x-8 pt-4">
             <div className="flex -space-x-3">
@@ -48,7 +56,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 />
               ))}
             </div>
-            <div className="font-kanit">
+            <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 <span className="font-bold text-gray-900 dark:text-white">
                   {hero.userCount}
